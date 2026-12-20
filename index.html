@@ -43,7 +43,7 @@ button:focus-visible{outline:3px solid var(--now);outline-offset:2px}
 .card.back{box-shadow:none}
 .seatBox{position:absolute;left:0;top:0;z-index:300;display:flex;flex-direction:column;align-items:center;gap:3px;direction:rtl}.next{align-items:flex-end!important}.prev{align-items:flex-start!important}.me{flex-direction:column-reverse}
 .chip{display:inline-flex;align-items:center;gap:6px;background:#0d2721ee;color:var(--cream);border-radius:15px;padding:2px 10px 2px 8px;font:600 14px/24px Plex,sans-serif;white-space:nowrap;max-width:calc(var(--T)*.6)}.next .chip,.prev .chip{max-width:calc(var(--T)*.415)}.chip.long{font-size:13px;padding:2px 7px 2px 6px;gap:5px}
-.chip .nm{overflow:hidden;text-overflow:ellipsis}.chip.away{color:#f0b49c}.chip.away .nm{text-decoration:line-through}.chip.empty{color:var(--sub);font-weight:400}
+.chip .nm{overflow:hidden;text-overflow:ellipsis}.chip .rt{flex:none;font:400 13px/24px Plex,sans-serif;opacity:.85}.chip.turn .rt{opacity:.75}.rt2,.tags.lone{display:none}.chip.away{color:#f0b49c}.chip.away .nm{text-decoration:line-through}.chip.empty{color:var(--sub);font-weight:400}
 .chip.turn{background:var(--now);color:var(--ink)}.chip.turn .ear{background:#9a8548}
 .ear{width:13px;height:13px;border-radius:50%;flex:none;background:#47695f;box-shadow:0 0 0 calc(var(--lvl,0)*7px) #ffd77266;transition:box-shadow .11s,background .2s}
 .mic>.ear{background:#7fd0a5!important}.talk>.ear{background:var(--gold)!important}
@@ -89,6 +89,7 @@ h1{font:600 46px/1.25 Plex,sans-serif;color:var(--green);display:flex;align-item
 .row{display:flex;gap:10px;margin-top:16px}.row button{flex:1}
 .row button,.list button{min-height:52px;padding:10px 14px;border-radius:4px;border:1.5px solid #b59a63;font-weight:600;font-size:16px}
 .row button:hover,.list button:hover{background:#e2cf9f}
+.duo{flex-wrap:wrap}.duo button{flex:1 1 auto!important;white-space:nowrap}
 .row .main,.list .main{background:var(--green);border-color:var(--green);color:var(--cream)}.row .main{flex:1.5}.row .main:hover,.list .main:hover{background:var(--green2)}
 #sheet .sub{font-size:15px;margin-top:4px;color:#46543f}#sheet .sub.ok{color:#1d6a3f}#sheet .sub.danger{color:var(--red);font-weight:600}
 .pickone{border:0;padding:0;margin-top:13px;min-width:0}.pickone legend{font-weight:600;font-size:15px;padding:0 0 5px}
@@ -108,6 +109,8 @@ h1{font:600 46px/1.25 Plex,sans-serif;color:var(--green);display:flex;align-item
 .tb small{display:block;font-size:13px;color:#46543f;line-height:1.4}.tb .hd td,.tb .hd th{font-size:15px;font-weight:600;color:#46543f}.tb .sum th{font-weight:600}.tb .sum td{font-size:20px}.val td{font-size:16px;width:24%}.val th{font-size:15px}
 .sc th button{font-weight:600;min-height:44px;padding:0 0 0 10px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b59a63}.sc [data-round] small{margin-top:-8px;padding-bottom:4px}.sc .open>td{font-weight:400;text-align:start;background:#e3d2a4;padding:6px 10px;width:auto}
 .people{list-style:none;padding:0;margin-top:10px}.people li{display:flex;align-items:center;gap:10px;min-height:48px;font-weight:600;font-size:16px;border-top:1px solid #cbb57f}.people span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.people em{font-style:normal;font-weight:400;font-size:14px}.people button{min-height:44px;min-width:76px;border:1.5px solid #b59a63;border-radius:4px;font-weight:600;font-size:15px}
+.rank{margin-top:14px;padding:12px 14px;border:1.5px solid #b59a63;border-radius:3px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center}.rank b{font-size:20px}.rank span{font-size:15px;justify-self:end}.rank i{grid-column:1/-1;height:8px;border-radius:4px;background:#d8c595;overflow:hidden;margin-top:6px}.rank i::before{content:"";display:block;height:100%;width:var(--p);background:var(--green)}.rank small{grid-column:1/-1;font-size:14px;color:#4c5a4d}
+#sheet .rk{font-weight:600;font-size:17px;margin-top:10px;color:var(--green)}
 .lay{margin-top:10px}.lay b{font-size:15px}.lay div{display:flex;direction:ltr;gap:2px}.mini{flex:1;max-width:62px}.mini img{display:block;width:100%}.mini svg{display:block;width:100%;font:600 10px Plex,Arial,sans-serif}
 #toast{position:fixed;top:calc(var(--foe,62px) + 12px);left:50%;transform:translate(-50%,-16px);opacity:0;pointer-events:none;background:var(--green);color:var(--cream);padding:10px 18px;border-radius:5px;font-weight:600;max-width:88vw;width:max-content;z-index:9;transition:.25s;text-align:center;box-shadow:0 3px 12px #0006}
 #toast.show{opacity:1;transform:translate(-50%,0)}
@@ -127,6 +130,7 @@ h1{font:600 46px/1.25 Plex,sans-serif;color:var(--green);display:flex;align-item
 @media (orientation:landscape) and (max-height:480px){
   #foe{padding:8px 12px;min-height:0;gap:6px}#pts{min-height:46px}#pts span{padding:1px 6px}#pts b{font-size:22px;line-height:26px}#pts i{font-size:13px;line-height:18px}#deal b{font-size:17px}#deal span{font-size:13px}
   #dock{padding:4px 12px 10px}#status{font-size:19px}#hint{font-size:13.5px;line-height:19px;min-height:38px}.ctl{margin-top:4px;gap:8px;flex-wrap:nowrap;min-height:46px}#mic{width:auto;min-width:0;flex:1;min-height:46px;font-size:14px;gap:8px}#mic .orb{width:44px;height:44px}#menu{flex:none;padding:8px 12px;min-height:44px;font-size:14px}
+  .next .chip .rt,.prev .chip .rt{display:none}.next .rt2,.prev .rt2{display:inline-block}.next .tags.lone,.prev .tags.lone{display:flex}
   h1{font-size:34px}#sheetIn{padding:14px 20px}.row{margin-top:10px}.chip{font-size:13px;line-height:20px}.say{font-size:14px;line-height:22px}#acts{gap:5px}#acts button{min-height:44px;font-size:16px;padding:2px 12px;min-width:48px}
 }
 @media (max-width:380px) and (orientation:portrait){h1{font-size:42px}#acts button{padding:4px 12px}#sheetIn{padding-inline:16px}.row{gap:8px}.row button{padding-inline:8px}}
@@ -151,6 +155,6 @@ h1{font:600 46px/1.25 Plex,sans-serif;color:var(--green);display:flex;align-item
 <section id="sheet"><div id="sheetIn"></div></section>
 <div id="toast" role="status"></div>
 <script>window.onerror=function(m){if(!document.body.classList.contains('ready')&&!document.getElementById('nogl')){var d=document.createElement('div');d.id='nogl';d.textContent='ما قدرنا نعرض الطاولة في هذا المتصفح. افتح الرابط في كروم أو سفاري محدّث.';document.body.append(d)}}</script>
-<script src="app.js?v=4e7e5b5e"></script>
+<script src="app.js?v=ac468a64"></script>
 </body>
 </html>
