@@ -39,6 +39,7 @@ button:focus-visible{outline:3px solid var(--now);outline-offset:2px}
 .card img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
 .card svg{display:block;width:100%;height:100%;font:600 10px Plex,Arial,sans-serif;pointer-events:none}
 .card.bye{opacity:0;transition:transform .36s ease-in,opacity .14s .26s}.card.mine{cursor:pointer}
+.card.big{box-shadow:0 0 0 2px #ffd772,0 8px 22px #000b}.bigT{position:absolute;transform:translate(-50%,-100%);z-index:400;background:var(--green);color:var(--cream);font:600 16px/1.4 Plex,sans-serif;padding:6px 14px;border-radius:5px;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 3px 12px #0008;pointer-events:none}.bigT[hidden]{display:none}
 .card.dim::after{content:'';position:absolute;inset:0;border-radius:inherit;background:#10251f;opacity:.5}.card.up1,.card.win{box-shadow:0 0 0 3px #ffd772}
 .card.back{box-shadow:none}
 .seatBox{position:absolute;left:0;top:0;z-index:300;display:flex;flex-direction:column;align-items:center;gap:3px;direction:rtl}.next{align-items:flex-end!important}.prev{align-items:flex-start!important}.me{flex-direction:column-reverse}
@@ -159,6 +160,6 @@ h1{font:600 46px/1.25 Plex,sans-serif;color:var(--green);display:flex;align-item
 <section id="sheet"><div id="sheetIn"></div></section>
 <div id="toast" role="status"></div>
 <script>window.onerror=function(m){if(!document.body.classList.contains('ready')&&!document.getElementById('nogl')){var d=document.createElement('div');d.id='nogl';d.textContent='ما قدرنا نعرض الطاولة في هذا المتصفح. افتح الرابط في كروم أو سفاري محدّث.';document.body.append(d)}}</script>
-<script src="app.js?v=fa2c4a60"></script>
+<script src="app.js?v=b2d615b4"></script>
 </body>
 </html>
